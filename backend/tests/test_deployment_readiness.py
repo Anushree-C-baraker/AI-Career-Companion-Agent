@@ -155,3 +155,21 @@ def test_render_and_vercel_configs_valid_and_secret_free():
             raw = f.read()
         assert "gsk_" not in raw, f"Possible Groq API key leak in {p}"
         assert "InfosysAIInternship" not in raw, f"Dev SECRET_KEY leak in {p}"
+
+
+def test_postgresql_sqlalchemy_driver_resolves():
+    """Verify Render postgresql:// URL resolves cleanly with psycopg driver."""
+    from sqlalchemy import create_engine
+    import psycopg
+
+    assert hasattr(psycopg, "__version__")
+    pg_engine = create_engine("postgresql://user:pass@localhost:5432/career_companion")
+    assert pg_engine.dialect.name == "postgresql"
+    assert pg_engine.dialect.driver == "psycopg"
+
+    req_path = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "requirements.txt")
+    )
+    with open(req_path, encoding="utf-8") as f:
+        reqs = f.read().lower()
+    assert "psycopg[binary]" in reqs

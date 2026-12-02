@@ -5,6 +5,7 @@ python-dotenv
 pydantic
 pydantic-settings
 sqlalchemy
+psycopg[binary]
 psycopg2-binary
 groq
 httpx
